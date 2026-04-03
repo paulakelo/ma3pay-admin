@@ -1,0 +1,5 @@
+{
+  "name": "m3pay Admin Dashboard",
+  "description": "Admin dashboard for m3pay matatu payment system.",
+  "requestFramePermissions": []
+}
