@@ -17,7 +17,8 @@ import {
   Tooltip,
   ResponsiveContainer
 } from 'recharts';
-import { API_URL } from '../lib/api';
+import { API_URL, DEMO_MODE } from '../lib/api';
+import { DEMO_DASHBOARD_DATA } from '../lib/demoData';
 
 export default function DashboardHome() {
   const { token } = useAuth();
@@ -26,6 +27,12 @@ export default function DashboardHome() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (DEMO_MODE) {
+      setData(DEMO_DASHBOARD_DATA);
+      setLoading(false);
+      return;
+    }
+
     const fetchDashboard = async () => {
       try {
         const res = await fetch(`${API_URL}/admin/dashboard`, {
@@ -71,6 +78,11 @@ export default function DashboardHome() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-gray-900">Dashboard Overview</h1>
+      {DEMO_MODE && (
+        <p className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          Demo mode: sample data only. This overview does not connect to the backend or a device.
+        </p>
+      )}
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((item) => (

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../App';
 import { useNavigate, Link } from 'react-router-dom';
 import { BusFront, Lock, Phone } from 'lucide-react';
-import { API_URL } from '../lib/api';
+import { API_URL, DEMO_MODE } from '../lib/api';
 
 export default function Login() {
   const [phone, setPhone] = useState('');
@@ -121,6 +121,21 @@ export default function Login() {
                 {loading ? 'Signing in...' : 'Sign in'}
               </button>
             </div>
+
+            {DEMO_MODE && (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    login('demo-token', { id: 0, name: 'Demo Admin', role: 'Admin' });
+                    navigate('/');
+                  }}
+                  className="w-full flex justify-center py-2 px-4 border border-blue-600 rounded-md text-sm font-medium text-blue-700 hover:bg-blue-50"
+                >
+                  Continue with demo data
+                </button>
+              </div>
+            )}
             
             <div className="mt-4 text-center">
               <p className="text-sm text-gray-600">

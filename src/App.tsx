@@ -8,6 +8,7 @@ import RoutesPage from './pages/RoutesPage';
 import DriversPage from './pages/DriversPage';
 import MatatusPage from './pages/MatatusPage';
 import PayoutsPage from './pages/PayoutsPage';
+import { DEMO_MODE } from './lib/api';
 
 interface User {
   id: number;
@@ -48,8 +49,10 @@ export default function App() {
   const login = (newToken: string, newUser: User) => {
     setToken(newToken);
     setUser(newUser);
-    localStorage.setItem('token', newToken);
-    localStorage.setItem('user', JSON.stringify(newUser));
+    if (!DEMO_MODE) {
+      localStorage.setItem('token', newToken);
+      localStorage.setItem('user', JSON.stringify(newUser));
+    }
   };
 
   const logout = () => {

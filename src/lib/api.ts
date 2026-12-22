@@ -1,8 +1,17 @@
-// We check multiple possible environment variable names
-const rawApiUrl = process.env.VITE_API_URL || (import.meta as any).env.VITE_API_URL || 'http://localhost:3000';
+const viteEnv = (import.meta as ImportMeta & {
+  readonly env: {
+    readonly DEV: boolean;
+    readonly VITE_API_URL?: string;
+    readonly API_URL?: string;
+    readonly BACKEND_URL?: string;
+    readonly VITE_DEMO_MODE?: string;
+  };
+}).env;
 
-// Strip trailing slash if present
+const rawApiUrl =
+  viteEnv.VITE_API_URL || viteEnv.API_URL || viteEnv.BACKEND_URL || 'http://localhost:3000';
 export const API_URL = rawApiUrl.replace(/\/$/, '');
+export const DEMO_MODE = viteEnv.DEV && viteEnv.VITE_DEMO_MODE === 'true';
 
 console.log("Configured API_URL:", API_URL);
 if (API_URL === 'http://localhost:3000') {
